@@ -1,0 +1,17 @@
+{
+  "min_rows": 30,
+  "min_columns": 6,
+  "required_numeric_columns": ["revenue", "units_sold", "cost"],
+  "min_anomalies": 1,
+  "anomaly_columns": ["revenue", "units_sold", "cost"],
+  "min_trends": 1,
+  "increasing_trend_columns": ["revenue", "units_sold"],
+  "min_correlations": 1,
+  "strong_correlation_pairs": [
+    ["revenue", "units_sold"],
+    ["revenue", "cost"],
+    ["units_sold", "cost"]
+  ],
+  "min_charts": 3,
+  "min_computed_insights": 2
+}
