@@ -30,7 +30,7 @@ with st.sidebar:
     st.markdown(
         "1. Statistical analysis runs deterministically\n"
         "2. Charts are generated from real data\n"
-        "3. OpenAI narrates insights from verified facts"
+        "3. Cursor (or OpenAI) narrates insights from verified facts"
     )
 
 uploaded = st.file_uploader("Upload CSV", type=["csv"])

@@ -1,6 +1,5 @@
 import logging
 import time
-import uuid
 
 import pandas as pd
 
@@ -14,8 +13,6 @@ logger = logging.getLogger(__name__)
 
 def analyze_csv(df: pd.DataFrame, use_llm: bool = True, analysis_id: str | None = None) -> AnalysisResult:
     start = time.perf_counter()
-    analysis_id = analysis_id or f"analysis-{uuid.uuid4().hex[:12]}"
-
     analytics = run_analytics(df, analysis_id=analysis_id)
     charts = build_charts(
         analytics["dataframe"],

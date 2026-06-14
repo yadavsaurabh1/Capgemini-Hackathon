@@ -27,6 +27,8 @@ def expected() -> dict:
 def test_dataset_shape(sales_df: pd.DataFrame, expected: dict):
     assert len(sales_df) >= expected["min_rows"]
     assert len(sales_df.columns) >= expected["min_columns"]
+    for col in expected["required_numeric_columns"]:
+        assert col in sales_df.columns
 
 
 def test_anomaly_detection(sales_df: pd.DataFrame, expected: dict):
@@ -80,3 +82,10 @@ def test_analyze_without_llm(sales_df: pd.DataFrame, expected: dict):
     assert len(result.computed_insights) >= expected["min_computed_insights"]
     assert result.summary
     assert result.narrated_insights
+
+
+def test_analysis_id_is_content_derived(sales_df: pd.DataFrame):
+    first = analyze_csv(sales_df, use_llm=False)
+    second = analyze_csv(sales_df, use_llm=False)
+    assert first.analysis_id == second.analysis_id
+    assert first.analysis_id.startswith("analysis-")

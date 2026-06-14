@@ -71,6 +71,11 @@ def build_computed_insights(
             facts.append(
                 f"Highest avg {breakdown.value_column}: {best['value']} (${best['mean']:.2f})"
             )
+        chart_id = (
+            f"chart-cat-avg-{safe_chart_id(breakdown.column)}"
+            if breakdown.value_stats
+            else f"chart-cat-{safe_chart_id(breakdown.column)}"
+        )
         insights.append(
             ComputedInsight(
                 insight_id=f"categorical-{breakdown.column}",
@@ -78,7 +83,7 @@ def build_computed_insights(
                 title=f"Breakdown by {breakdown.column}",
                 facts=facts,
                 related_columns=[breakdown.column],
-                chart_id=f"chart-cat-{safe_chart_id(breakdown.column)}",
+                chart_id=chart_id,
                 severity="info",
             )
         )

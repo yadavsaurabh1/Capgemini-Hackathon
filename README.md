@@ -1,6 +1,6 @@
 # CSV Insight Agent
 
-An AI-powered data analysis agent that analyzes CSV files, detects trends and anomalies, generates visualizations, and narrates business insights using OpenAI.
+An AI-powered data analysis agent that analyzes CSV files, detects trends and anomalies, generates visualizations, and narrates business insights with the Cursor SDK (or OpenAI as fallback).
 
 ## Features
 

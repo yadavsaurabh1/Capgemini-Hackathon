@@ -1,11 +1,16 @@
+from typing import Literal
+
 import numpy as np
 import pandas as pd
 
 from app.analytics.columns import analyzable_numeric_columns
 from app.models.schemas import CorrelationRecord, TrendRecord
 
+Direction = Literal["increasing", "decreasing", "stable", "mixed"]
+Strength = Literal["weak", "moderate", "strong"]
 
-def _classify_direction(slope: float, r_squared: float, pct_change: float) -> str:
+
+def _classify_direction(slope: float, r_squared: float, pct_change: float) -> Direction:
     if r_squared < 0.3:
         return "mixed"
     if abs(pct_change) < 5:
@@ -70,7 +75,7 @@ def detect_trends(df: pd.DataFrame, min_points: int = 5) -> list[TrendRecord]:
         trends.append(
             TrendRecord(
                 column=str(col),
-                direction=direction,  # type: ignore[arg-type]
+                direction=direction,
                 slope=round(float(slope), 6),
                 r_squared=round(r_squared, 4),
                 start_value=round(start_val, 4),
@@ -100,19 +105,16 @@ def detect_correlations(df: pd.DataFrame, threshold: float = 0.5) -> list[Correl
                 continue
 
             abs_corr = abs(corr)
-            if abs_corr >= 0.7:
-                strength = "strong"
-            elif abs_corr >= 0.5:
-                strength = "moderate"
-            else:
-                strength = "weak"
+            strength: Strength = (
+                "strong" if abs_corr >= 0.7 else "moderate" if abs_corr >= 0.5 else "weak"
+            )
 
             correlations.append(
                 CorrelationRecord(
                     column_a=str(col_a),
                     column_b=str(col_b),
                     correlation=round(corr, 4),
-                    strength=strength,  # type: ignore[arg-type]
+                    strength=strength,
                 )
             )
 

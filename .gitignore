@@ -14,5 +14,3 @@ build/
 .ruff_cache/
 .DS_Store
 *.log
-uploads/
-outputs/
